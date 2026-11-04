@@ -1,0 +1,162 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/fraunces/opsz.css';
+@import '@fontsource/cutive-mono/latin-400.css';
+
+/*
+ * Design system "Revision Pages" (07 — v0.2, direção B aprovada em 2026-10-31).
+ * Cores, tipos, espaço e motion copiados da coleção do Figma. Cantos retos: páginas de roteiro.
+ * Breakpoints do 07: mobile 360–767 (4 col, margem 16), tablet 768–1199 (8 col, 32), desktop ≥ 1200 (12 col, máx. 1312, 64).
+ */
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-sm: 30rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 75rem;
+  --breakpoint-xl: 90rem;
+
+  --color-*: initial;
+  --color-paper: #eceae4; /* bg */
+  --color-surface: #ffffff;
+  --color-surface-alt: #f5f3ee;
+  --color-ink: #111111;
+  --color-on-ink: #ffffff;
+  --color-primary: #111111;
+  --color-primary-hover: #33312c;
+  --color-accent: #fff07a; /* marca-texto: só atrás de texto ink */
+  --color-signature: #f6cfdb; /* página rosa */
+  --color-rev-blue: #cfe2f5;
+  --color-rev-green: #d5ebcb;
+  --color-muted: #55524c; /* text-muted */
+  --color-rule: #a9a59c;
+  --color-focus: #1f5fbf;
+  --color-disabled-bg: #d9d6cf;
+  --color-disabled-text: #5e5b55;
+  --color-error: #a8201a;
+  --color-success: #1e6b3a;
+  --color-transparent: transparent;
+
+  --font-display: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  --font-sans: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  --font-mono: 'Cutive Mono', 'Courier New', ui-monospace, monospace;
+
+  /* Estilos de texto do 07 — os displays escalam do frame 390 até o 1440. */
+  --text-display-xl: clamp(2.75rem, 1.6rem + 4.9vw, 6rem);
+  --text-display-xl--line-height: 1;
+  --text-display-l: clamp(2.125rem, 1.4rem + 2.9vw, 4rem);
+  --text-display-l--line-height: 1.06;
+  --text-heading-m: clamp(1.625rem, 1.3rem + 1.1vw, 2.25rem);
+  --text-heading-m--line-height: 1.17;
+  --text-heading-s: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem);
+  --text-heading-s--line-height: 1.27;
+  --text-body-l: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+  --text-body-l--line-height: 1.5;
+  --text-body-m: 1.0625rem;
+  --text-body-m--line-height: 1.53;
+  --text-body-s: 0.875rem;
+  --text-body-s--line-height: 1.43;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.29;
+  --text-button: 1.1875rem;
+  --text-button--line-height: 1.26;
+  --text-price: clamp(3rem, 2.4rem + 2vw, 4rem);
+  --text-price--line-height: 1;
+  --text-signature: 1.0625rem;
+  --text-signature--line-height: 1.41;
+
+  --radius-*: initial;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --shadow-page: 0 1px 2px rgb(17 17 17 / 0.06), 0 10px 28px rgb(17 17 17 / 0.1);
+  --shadow-tag: 0 4px 12px rgb(17 17 17 / 0.12);
+
+  /* Tokens de motion do 07 (durações em ms, easings em cubic-bezier). */
+  --motion-duration-fast: 150ms;
+  --motion-duration-base: 280ms;
+  --motion-duration-slow: 600ms;
+  --motion-duration-signature: 450ms;
+  --motion-type-char: 28ms;
+  --motion-type-line-pause: 350ms;
+  --motion-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --motion-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --motion-ease-signature: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper font-sans text-body-m text-ink antialiased;
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 4px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Label (Cutive Mono 14/18, caixa alta, espaçado) — cabeçalhos de cena, rótulos de campo, tags. */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Títulos Fraunces SemiBold com o aperto óptico do 07. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Texto de roteiro (Signature: Cutive Mono 17/24). */
+@utility screenplay {
+  font-family: var(--font-mono);
+  font-size: var(--text-signature);
+  line-height: var(--text-signature--line-height);
+  letter-spacing: 0.04em;
+}
+
+/*
+ * Motion: as animações vivem no Framer Motion (src/shared/motion/tokens.ts) com os mesmos tokens acima.
+ * Aqui fica o caret e o fallback das transições CSS simples (hover, foco) com "reduzir movimento".
+ */
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+@utility caret {
+  display: inline-block;
+  width: 0.6ch;
+  height: 1.1em;
+  margin-right: -0.6ch; /* largura líquida 0: o caret não empurra a quebra de linha */
+  vertical-align: -0.18em;
+  background: currentColor;
+  animation: caret 1000ms steps(2, jump-none) 3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+    animation: none !important;
+  }
+}
