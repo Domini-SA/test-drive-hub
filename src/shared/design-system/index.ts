@@ -6,6 +6,7 @@ export { Eyebrow } from './components/Eyebrow';
 export { FaqItem } from './components/FaqItem';
 export { PriceTag } from './components/PriceTag';
 export { Reveal } from './components/Reveal';
+export { ScenePhoto } from './components/ScenePhoto';
 export { DialogueLine, ScriptPage, type Tint } from './components/ScriptPage';
 export { container, Section } from './components/Section';
 export { ShortPage } from './components/ShortPage';

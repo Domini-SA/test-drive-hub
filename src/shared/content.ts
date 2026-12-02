@@ -65,6 +65,16 @@ export const problem = {
     title: 'With the playbook',
     items: ['Out-the-door price only, itemized', 'A polite no for every add-on', 'A 40-point drive with a route'],
   },
+  photos: {
+    drive: {
+      alt: "Close-up of a driver's hands on the steering wheel during a drive",
+      caption: 'The drive — 15 min.',
+    },
+    desk: {
+      alt: 'A hand signing a contract on the signature line',
+      caption: 'The desk — the rest of the day.',
+    },
+  },
 };
 
 export const readScript = {
@@ -163,6 +173,13 @@ export const inside = {
 export const checklist = {
   eyebrow: 'Scene 4 — The drive',
   title: 'From the 40-point checklist (excerpt).',
+  photos: {
+    tires: { alt: 'Close-up of a car tire tread', caption: 'Before you start — tread & match.' },
+    cabin: {
+      alt: 'Driver on a test drive, one hand on the wheel and one on the dashboard controls',
+      caption: 'Inside — every button, every window.',
+    },
+  },
   moments: [
     {
       id: 'before',

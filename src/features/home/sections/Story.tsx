@@ -1,8 +1,12 @@
 import { motion, useMotionValueEvent, useScroll } from 'motion/react';
 import { useRef, useState } from 'react';
 
+import cabinImg from '@/assets/photos/checklist-cabin.jpg';
+import tireImg from '@/assets/photos/checklist-tire-tread.jpg';
+import deskImg from '@/assets/photos/desk-signing.jpg';
+import driveImg from '@/assets/photos/drive-hands-wheel.jpg';
 import { audience, author, checklist, inside, problem, readScript } from '@/shared/content';
-import { Checkbox, ContentRow, DialogueLine, Reveal, ScriptPage, Section } from '@/shared/design-system';
+import { Checkbox, ContentRow, DialogueLine, Reveal, ScenePhoto, ScriptPage, Section } from '@/shared/design-system';
 import { revealVariants } from '@/shared/motion/tokens';
 import { useReducedMotion } from '@/shared/motion/useMediaQuery';
 
@@ -10,7 +14,30 @@ import { useReducedMotion } from '@/shared/motion/useMediaQuery';
 export function Problem() {
   return (
     <Section tone="surface" eyebrow={problem.eyebrow} title={problem.title} intro={problem.body}>
-      <div className="mt-10 grid gap-6 md:mt-12 md:grid-cols-2 md:gap-8">
+      {/* As duas cenas do título: o test drive (curto) e a mesa (longa). */}
+      <div className="mt-10 grid grid-cols-2 gap-3 md:mt-12 md:gap-8">
+        <Reveal i={0}>
+          <ScenePhoto
+            src={driveImg}
+            width={1024}
+            height={682}
+            alt={problem.photos.drive.alt}
+            caption={problem.photos.drive.caption}
+            imgClassName="aspect-[4/3] object-[60%_50%] md:aspect-[16/9]"
+          />
+        </Reveal>
+        <Reveal i={1}>
+          <ScenePhoto
+            src={deskImg}
+            width={1024}
+            height={768}
+            alt={problem.photos.desk.alt}
+            caption={problem.photos.desk.caption}
+            imgClassName="aspect-[4/3] object-[50%_45%] md:aspect-[16/9]"
+          />
+        </Reveal>
+      </div>
+      <div className="mt-8 grid gap-6 md:mt-10 md:grid-cols-2 md:gap-8">
         {[problem.before, problem.after].map((col, i) => (
           <Reveal
             key={col.title}
@@ -89,7 +116,29 @@ export function ChecklistExcerpt() {
   const [checked, setChecked] = useState<Record<string, boolean>>({});
   return (
     <Section tone="surface" eyebrow={checklist.eyebrow} title={checklist.title}>
-      <div className="mt-8 grid gap-8 sm:grid-cols-2 md:mt-10 lg:grid-cols-4 lg:gap-8">
+      <div className="mt-8 grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-3 md:mt-10 md:gap-8">
+        <Reveal i={0}>
+          <ScenePhoto
+            src={tireImg}
+            width={768}
+            height={1024}
+            alt={checklist.photos.tires.alt}
+            caption={checklist.photos.tires.caption}
+            imgClassName="aspect-[4/5] md:aspect-[4/3]"
+          />
+        </Reveal>
+        <Reveal i={1}>
+          <ScenePhoto
+            src={cabinImg}
+            width={1024}
+            height={683}
+            alt={checklist.photos.cabin.alt}
+            caption={checklist.photos.cabin.caption}
+            imgClassName="aspect-[6/5] object-[55%_60%] md:aspect-[2/1]"
+          />
+        </Reveal>
+      </div>
+      <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
         {checklist.moments.map((m, i) => (
           <Reveal key={m.id} i={i}>
             <fieldset>
